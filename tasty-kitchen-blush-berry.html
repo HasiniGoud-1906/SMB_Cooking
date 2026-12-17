@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fffaf2">
+  <title>Tasty Kitchen | Blush & Berry Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--cream:#fff5f7;--paper:#ffffff;--ink:#352638;--muted:#827482;--orange:#d94f83;--orange-dark:#b9366a;--green:#668b83;--green-soft:#edf5f2;--line:#f0e2e9;--shadow:0 14px 40px rgba(78,39,64,.10);--radius:22px}
+    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;transition:background .3s,color .3s}body.dark{--cream:#1d1721;--paper:#2a202e;--ink:#f8edf4;--muted:#c2afbf;--orange:#f078a5;--orange-dark:#df5d8d;--green:#9ac8b8;--green-soft:#293b38;--line:#443446;--shadow:0 14px 40px rgba(0,0,0,.3)}
+    img{display:block;width:100%;object-fit:cover}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.container{width:min(1160px,calc(100% - 40px));margin:auto}.section{padding:88px 0}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}.section-head h2,.about-copy h2,.newsletter h2{font:700 clamp(2rem,4vw,3rem)/1.15 "Playfair Display",serif;margin-top:9px}.section-head p{color:var(--muted);max-width:450px;margin-top:10px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;transition:.25s}.btn-primary{background:var(--orange);color:white;box-shadow:0 8px 20px rgba(217,79,131,.23)}.btn-primary:hover{background:var(--orange-dark);transform:translateY(-3px)}.btn-outline{border:1px solid var(--line);color:var(--ink);background:var(--paper)}.btn-outline:hover{border-color:var(--orange);color:var(--orange)}
+    /* Navigation */
+    .site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--cream) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}.brand{display:flex;align-items:center;gap:10px;font:800 1.45rem "Playfair Display",serif;white-space:nowrap}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--orange);color:white;border-radius:13px;font-size:1.1rem;transform:rotate(-5deg)}.brand span:last-child{color:var(--orange)}.nav-links{display:flex;align-items:center;gap:30px}.nav-links a{font-size:.92rem;font-weight:600;color:var(--muted);transition:.2s}.nav-links a:hover,.nav-links a.active{color:var(--orange)}.nav-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);color:var(--ink);transition:.2s}.icon-btn:hover{color:var(--orange);transform:translateY(-2px)}.menu-toggle{display:none}
+    /* Hero */
+    .hero{padding:46px 0 58px}.hero-panel{min-height:510px;border-radius:32px;overflow:hidden;position:relative;display:flex;align-items:center;background:linear-gradient(90deg,rgba(24,31,22,.82) 0%,rgba(24,31,22,.58) 48%,rgba(24,31,22,.08) 100%),url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=85') center/cover}.hero-content{position:relative;z-index:1;color:white;padding:60px;max-width:650px}.hero-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:50px;background:rgba(255,255,255,.12);font-size:.82rem;font-weight:600}.hero h1{font:800 clamp(2.7rem,6vw,4.7rem)/1.08 "Playfair Display",serif;margin:23px 0 17px;letter-spacing:-1.5px}.hero h1 span{color:#ffb3d0}.hero p{font-size:1.05rem;color:#f1eee8;max-width:490px}.hero-search{display:flex;gap:8px;background:white;padding:7px;border-radius:999px;max-width:500px;margin-top:28px;box-shadow:0 12px 35px rgba(0,0,0,.2)}.hero-search input{min-width:0;flex:1;border:0;outline:0;padding:0 15px;color:#30352d;background:transparent}.hero-search button{width:48px;height:48px;border-radius:50%;background:var(--orange);color:white}.hero-cta{margin-top:18px;color:white}.hero-cta:hover{color:#ffc2d8}
+    /* Categories */
+    .category-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}.category-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 10px 14px;text-align:center;transition:.25s;cursor:pointer}.category-card:hover,.category-card.selected{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--orange)}.category-card img{height:100px;border-radius:13px;margin-bottom:11px}.category-card span{font-size:.83rem;font-weight:700}
+    /* Recipe list */
+    .recipes-section{background:var(--green-soft)}.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}.filter-bar select,.filter-bar input{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:11px 14px;outline:none}.filter-bar input{flex:1;min-width:190px}.filter-bar select:focus,.filter-bar input:focus{border-color:var(--orange)}.filter-label{font-size:.84rem;font-weight:700;color:var(--muted)}.recipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}.recipe-card{background:var(--paper);border:1px solid var(--line);border-radius:21px;overflow:hidden;box-shadow:0 5px 18px rgba(40,40,30,.035);transition:.3s}.recipe-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}.recipe-image{height:220px;position:relative;overflow:hidden}.recipe-image img{height:100%;transition:transform .5s}.recipe-card:hover .recipe-image img{transform:scale(1.06)}.badge{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.93);color:#3e5338;border-radius:30px;padding:6px 11px;font-size:.72rem;font-weight:800}.favorite-btn{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);color:#777;display:grid;place-items:center;transition:.2s}.favorite-btn.active{color:#e65353}.favorite-btn:hover{transform:scale(1.1)}.recipe-info{padding:19px}.recipe-info h3{font:700 1.3rem "Playfair Display",serif;margin-bottom:7px}.recipe-info p{font-size:.88rem;color:var(--muted);min-height:44px}.recipe-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0;color:var(--muted);font-size:.78rem}.recipe-meta span{display:flex;align-items:center;gap:6px}.recipe-meta i{color:var(--orange)}.rating{color:#e9a23b!important}.card-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}.card-bottom small{color:var(--muted)}.view-btn{color:var(--orange);font-weight:800;font-size:.86rem;background:none}.view-btn:hover{color:var(--orange-dark)}.empty-state{grid-column:1/-1;text-align:center;padding:55px 20px;background:var(--paper);border-radius:20px;color:var(--muted)}.empty-state i{font-size:2.5rem;color:var(--orange);margin-bottom:12px}
+    /* About and newsletter */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px}.about-visual{position:relative;padding:0 28px 28px 0}.about-visual img{height:430px;border-radius:28px;box-shadow:var(--shadow)}.about-note{position:absolute;right:0;bottom:0;background:var(--orange);color:white;border:7px solid var(--cream);border-radius:20px;padding:18px 22px;max-width:190px;font-weight:700}.about-note strong{display:block;font:800 2rem "Playfair Display",serif}.about-copy p{color:var(--muted);margin:18px 0}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0}.feature-list span{font-weight:700;font-size:.9rem}.feature-list i{color:var(--green);margin-right:8px}.newsletter-wrap{padding:0 0 85px}.newsletter{border-radius:28px;background:#57364f;color:white;padding:52px;display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;overflow:hidden}.newsletter:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:25%;top:-160px;box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 60px rgba(255,255,255,.025)}.newsletter h2{max-width:480px}.newsletter p{color:#f0dce8;margin-top:12px}.newsletter-form{display:flex;gap:8px;background:white;padding:7px;border-radius:50px;min-width:min(410px,100%);z-index:1}.newsletter-form input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;color:#333;background:transparent}.newsletter-form button{white-space:nowrap}.form-message{font-size:.82rem;margin-top:9px;min-height:20px}
+    /* Contact and footer */
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}.contact-copy p{color:var(--muted);margin:15px 0 25px}.contact-item{display:flex;align-items:center;gap:13px;margin:17px 0}.contact-item i{width:42px;height:42px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);border-radius:13px}.contact-form{background:var(--paper);border:1px solid var(--line);padding:28px;border-radius:22px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:.82rem;font-weight:700}.field input,.field textarea{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:var(--cream);color:var(--ink);outline:0}.field textarea{min-height:120px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--orange)}.contact-form .btn{justify-self:start}.site-footer{background:#302238;color:#f8edf4;padding:48px 0 22px}.footer-top{display:flex;justify-content:space-between;gap:35px;flex-wrap:wrap;padding-bottom:35px}.footer-brand p{color:#cbbdca;max-width:310px;margin-top:13px;font-size:.9rem}.footer-links h4{margin-bottom:13px}.footer-links a{display:block;color:#cbbdca;font-size:.88rem;margin:8px 0}.footer-links a:hover{color:#ffb5d0}.socials{display:flex;gap:10px;margin-top:15px}.socials a{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#49344d;color:white}.socials a:hover{background:var(--orange)}.copyright{border-top:1px solid #514052;padding-top:18px;color:#c0b1bf;font-size:.8rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    /* Recipe modal */
+    .modal{position:fixed;inset:0;z-index:100;background:rgba(12,18,13,.72);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex;animation:fadeIn .2s}.modal-panel{background:var(--paper);color:var(--ink);width:min(900px,100%);max-height:90vh;overflow:auto;border-radius:25px;position:relative;animation:rise .25s}.modal-close{position:sticky;float:right;top:12px;margin:12px 12px -52px 0;z-index:2;width:40px;height:40px;border-radius:50%;background:white;color:#333;box-shadow:0 3px 12px #0002}.modal-hero{height:300px;position:relative}.modal-hero img{height:100%}.modal-content{padding:28px}.modal-content h2{font:700 2rem "Playfair Display",serif}.modal-content>p{color:var(--muted);margin:8px 0 18px}.detail-stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}.detail-stats span{background:var(--green-soft);padding:9px 13px;border-radius:10px;font-size:.84rem;font-weight:700}.detail-columns{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}.detail-columns h3{font:700 1.35rem "Playfair Display",serif;margin-bottom:12px}.detail-columns ul,.detail-columns ol{padding-left:21px;color:var(--muted)}.detail-columns li{padding:5px 0}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#263b2b;color:white;padding:12px 20px;border-radius:50px;opacity:0;pointer-events:none;transition:.3s;z-index:150;font-size:.9rem}.toast.show{opacity:1;transform:translate(-50%,0)}.back-top{position:fixed;right:22px;bottom:22px;width:45px;height:45px;border-radius:50%;background:var(--orange);color:white;box-shadow:var(--shadow);display:none;z-index:40}.back-top.show{display:grid;place-items:center;animation:rise .2s}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes float{50%{transform:translateY(-6px)}}
+    @media(max-width:950px){.category-grid{grid-template-columns:repeat(4,1fr)}.recipe-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:17px}.about-grid{gap:35px}.newsletter{align-items:flex-start;flex-direction:column}.newsletter-form{min-width:min(480px,100%)}}
+    @media(max-width:700px){.container{width:min(100% - 30px,1160px)}.section{padding:65px 0}.nav{height:68px}.menu-toggle{display:grid}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 25px 24px;flex-direction:column;align-items:flex-start;gap:17px}.nav-links.open{display:flex}.nav-actions .icon-btn{width:39px;height:39px}.hero{padding:25px 0 40px}.hero-panel{min-height:540px;background-position:60% center}.hero-content{padding:35px 25px}.hero h1{font-size:2.75rem}.hero p{font-size:.95rem}.section-head{display:block}.section-head .btn{margin-top:18px}.category-grid{grid-template-columns:repeat(2,1fr);gap:12px}.category-card img{height:115px}.recipe-grid{grid-template-columns:1fr}.recipe-image{height:235px}.about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.about-visual img{height:330px}.newsletter{padding:35px 25px}.newsletter-form{min-width:0;width:100%}.contact-form{padding:20px;grid-template-columns:1fr}.field.full{grid-column:auto}.detail-columns{grid-template-columns:1fr;gap:24px}.modal-hero{height:220px}.modal-content{padding:22px}.modal-content h2{font-size:1.7rem}.filter-bar select{flex:1}.filter-bar input{flex-basis:100%}.copyright{display:block}.copyright span{display:block;margin-top:6px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Tasty Kitchen home"><span class="brand-mark"><i class="fa-solid fa-utensils"></i></span> Tasty <span>Kitchen</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="active">Home</a><a href="#recipes">Recipes</a><a href="#categories">Categories</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation menu"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="hero-content">
+            <span class="hero-kicker"><i class="fa-solid fa-leaf"></i> Fresh ideas, delicious moments</span>
+            <h1>Discover Delicious<br><span>Recipes Every Day!</span></h1>
+            <p>Bring joy to your kitchen with simple, flavour-packed recipes made for sharing. Find your next favourite dish today.</p>
+            <form class="hero-search" id="heroSearch"><input id="heroSearchInput" type="search" placeholder="Search for a recipe..." aria-label="Search recipes"><button aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button></form>
+            <a class="btn hero-cta" href="#recipes">Explore Recipes <i class="fa-solid fa-arrow-down"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow"><i class="fa-solid fa-seedling"></i> Find your inspiration</span><h2>Browse by Category</h2><p>Whatever you're craving, there's something delicious waiting for you.</p></div><a class="btn btn-outline" href="#recipes">All recipes <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section recipes-section" id="recipes">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow"><i class="fa-solid fa-fire"></i> Made for food lovers</span><h2>Popular Recipes</h2><p>Handpicked favourites to make your everyday meals extra special.</p></div><button class="btn btn-outline" id="showFavorites"><i class="fa-regular fa-heart"></i> My favourites</button></div>
+        <div class="filter-bar">
+          <input type="search" id="recipeSearch" placeholder="Search by recipe name..." aria-label="Search recipes">
+          <span class="filter-label">Filter:</span>
+          <select id="timeFilter" aria-label="Filter by cooking time"><option value="all">Any cooking time</option><option value="30">Under 30 min</option><option value="60">Under 60 min</option></select>
+          <select id="difficultyFilter" aria-label="Filter by difficulty"><option value="all">Any difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+          <button class="btn btn-outline" id="clearFilters">Clear</button>
+        </div>
+        <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85" alt="Bright, welcoming home kitchen"><div class="about-note"><strong>100%</strong> made with love and a little creativity.</div></div>
+        <div class="about-copy"><span class="eyebrow"><i class="fa-solid fa-heart"></i> Our kitchen story</span><h2>Good food brings people together.</h2><p>At Tasty Kitchen, we believe cooking should feel joyful, approachable and full of discovery. Our collection brings comforting classics and exciting new flavours together in one inspiring place.</p><p>Whether you're learning your first recipe or creating a weekend feast, we're here to make every kitchen moment count.</p><div class="feature-list"><span><i class="fa-solid fa-check-circle"></i> Easy-to-follow steps</span><span><i class="fa-solid fa-check-circle"></i> Everyday ingredients</span><span><i class="fa-solid fa-check-circle"></i> Flavours for everyone</span><span><i class="fa-solid fa-check-circle"></i> Made for sharing</span></div><a class="btn btn-primary" href="#recipes">Find a recipe <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+    </section>
+
+    <section class="newsletter-wrap">
+      <div class="container"><div class="newsletter"><div><span class="eyebrow" style="color:#f4b6d0">A little taste of inspiration</span><h2>Get fresh recipes in your inbox.</h2><p>Join our food-loving community for delicious ideas and kitchen inspiration.</p></div><div style="z-index:1;width:min(460px,100%)"><form class="newsletter-form" id="newsletterForm"><input type="email" id="newsletterEmail" placeholder="Your email address" aria-label="Email address" required><button class="btn btn-primary" type="submit">Subscribe</button></form><div class="form-message" id="newsletterMessage" role="status"></div></div></div></div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow"><i class="fa-solid fa-paper-plane"></i> Let's talk food</span><h2>Get in Touch</h2><p>Have a recipe question or an idea to share? We'd love to hear from you.</p></div></div>
+        <div class="contact-grid">
+          <div class="contact-copy"><h3 style="font:700 1.5rem 'Playfair Display',serif">Say hello!</h3><p>Send us a note and tell us what's cooking. Your feedback helps make Tasty Kitchen even better.</p><div class="contact-item"><i class="fa-regular fa-envelope"></i><div><strong>Email us</strong><div style="color:var(--muted);font-size:.9rem">hello@tastykitchen.example</div></div></div><div class="contact-item"><i class="fa-regular fa-clock"></i><div><strong>We're here for you</strong><div style="color:var(--muted);font-size:.9rem">Monday – Saturday, 9 AM – 6 PM</div></div></div></div>
+          <form class="contact-form" id="contactForm">
+            <div class="field"><label for="contactName">Your name</label><input id="contactName" name="name" required minlength="2" placeholder="Name"></div>
+            <div class="field"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" required placeholder="you@example.com"></div>
+            <div class="field full"><label for="contactSubject">Subject</label><input id="contactSubject" name="subject" required placeholder="What's on your mind?"></div>
+            <div class="field full"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" required minlength="10" placeholder="Write your message..."></textarea></div>
+            <button class="btn btn-primary" type="submit">Send Message <i class="fa-solid fa-arrow-right"></i></button><p class="form-message" id="contactFeedback" role="status" style="grid-column:1/-1;color:var(--green);margin:0"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="#home" style="color:white"><span class="brand-mark"><i class="fa-solid fa-utensils"></i></span> Tasty <span>Kitchen</span></a><p>Making everyday cooking a little more delicious, one recipe at a time.</p><div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div></div>
+      <div class="footer-links"><h4>Explore</h4><a href="#home">Home</a><a href="#recipes">All Recipes</a><a href="#categories">Categories</a></div>
+      <div class="footer-links"><h4>About</h4><a href="#about">Our Story</a><a href="#contact">Contact Us</a><a href="#contact">Share Feedback</a></div>
+      <div class="footer-links"><h4>Popular picks</h4><a href="#recipes" data-quick-search="Chicken Biryani">Chicken Biryani</a><a href="#recipes" data-quick-search="Masala Dosa">Masala Dosa</a><a href="#recipes" data-quick-search="Chocolate Cake">Chocolate Cake</a></div>
+    </div><div class="copyright"><div>© <span id="year"></span> Tasty Kitchen. Made with <i class="fa-solid fa-heart" style="color:#f078a5"></i> for food lovers.</div><span>Cook something wonderful today.</span></div></div>
+  </footer>
+
+  <div class="modal" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel"><button class="modal-close" id="modalClose" aria-label="Close recipe details"><i class="fa-solid fa-xmark"></i></button><div id="modalBody"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <button class="back-top" id="backTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script>
+    // Recipe data lives in one array so cards, search, filters and details stay in sync.
+    const recipes = [
+      {id:1,name:"Chicken Biryani",category:"Indian Cuisine",tags:["Lunch","Dinner"],desc:"Aromatic basmati rice layered with spiced chicken and fresh herbs.",image:"https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=85",prep:20,cook:45,servings:4,difficulty:"Medium",rating:"4.9",ingredients:["2 cups basmati rice","500 g chicken pieces","2 onions, thinly sliced","1 cup yogurt","2 tomatoes, chopped","Biryani masala, ginger-garlic paste and chilli","Mint, coriander and saffron milk"],steps:["Wash and soak the rice for 20 minutes. Parboil until about 70% cooked, then drain.","Marinate chicken with yogurt, spices, ginger-garlic paste and salt for at least 20 minutes.","Fry onions until golden. Add tomatoes and marinated chicken; cook until nearly tender.","Layer the chicken with rice, mint, coriander and saffron milk. Cover tightly and cook on low heat for 20 minutes.","Rest for 5 minutes, gently fluff and serve hot with raita."]},
+      {id:2,name:"Vegetable Pulao",category:"Healthy Food",tags:["Lunch","Dinner"],desc:"Fragrant one-pot rice tossed with colourful vegetables and whole spices.",image:"https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=85",prep:15,cook:25,servings:3,difficulty:"Easy",rating:"4.7",ingredients:["1½ cups basmati rice","1 cup mixed vegetables","1 onion, sliced","1 tsp cumin seeds","Whole spices","1 tbsp oil or ghee","Mint, salt and water"],steps:["Rinse and soak rice for 15 minutes, then drain.","Heat oil or ghee; add cumin and whole spices.","Add onion and vegetables; sauté for 3–4 minutes.","Stir in rice, salt and water. Bring to a boil.","Cover and cook on low until rice is fluffy. Rest briefly and garnish with mint."]},
+      {id:3,name:"Masala Dosa",category:"Breakfast",tags:["Indian Cuisine"],desc:"Crispy golden dosa filled with a comforting spiced potato masala.",image:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=85",prep:15,cook:20,servings:4,difficulty:"Medium",rating:"4.9",ingredients:["2 cups dosa batter","3 boiled potatoes","1 onion, sliced","½ tsp mustard seeds","Curry leaves and turmeric","Green chilli and coriander","Oil and salt"],steps:["Mash the boiled potatoes roughly.","Temper mustard seeds, curry leaves and chilli in a little oil.","Add onion and turmeric; sauté until soft, then mix in potatoes and salt.","Spread dosa batter thinly on a hot greased tawa.","Drizzle oil, cook until crisp, add potato masala and fold."]},
+      {id:4,name:"Paneer Butter Masala",category:"Dinner",tags:["Lunch","Indian Cuisine"],desc:"Soft paneer cubes in a rich, creamy tomato and butter gravy.",image:"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=85",prep:15,cook:30,servings:4,difficulty:"Medium",rating:"4.8",ingredients:["250 g paneer, cubed","3 ripe tomatoes","1 onion","1 tbsp butter","¼ cup cream","Ginger-garlic paste","Garam masala, chilli powder and salt"],steps:["Cook tomatoes and onion until soft, then cool and blend until smooth.","Heat butter; sauté ginger-garlic paste and spices.","Add the blended sauce and simmer for 8–10 minutes.","Stir in cream and paneer cubes; simmer gently for 5 minutes.","Finish with a little butter and serve with naan or rice."]},
+      {id:5,name:"Classic Margherita Pizza",category:"Fast Food",tags:["Lunch","Dinner"],desc:"A crisp base topped with tomato, mozzarella and fragrant basil.",image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85",prep:20,cook:15,servings:2,difficulty:"Medium",rating:"4.8",ingredients:["1 pizza base","½ cup pizza sauce","150 g mozzarella","Fresh basil leaves","1 tsp olive oil","Oregano and chilli flakes"],steps:["Preheat oven to 220°C.","Spread pizza sauce evenly over the base.","Add mozzarella and a few basil leaves.","Bake for 10–15 minutes until the crust is golden and cheese bubbles.","Finish with olive oil, oregano and fresh basil."]},
+      {id:6,name:"Homestyle Veg Burger",category:"Snacks",tags:["Fast Food"],desc:"A crunchy vegetable patty stacked with fresh lettuce and creamy sauce.",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",prep:20,cook:15,servings:2,difficulty:"Easy",rating:"4.6",ingredients:["2 burger buns","2 vegetable patties","Lettuce and tomato slices","2 cheese slices","2 tbsp mayonnaise","Ketchup and oil"],steps:["Cook vegetable patties in a little oil until crisp and heated through.","Lightly toast the burger buns.","Spread mayonnaise and ketchup on the bun halves.","Layer lettuce, patty, cheese and tomato.","Close the buns and serve immediately."]},
+      {id:7,name:"Creamy Garlic Pasta",category:"Lunch",tags:["Dinner","Fast Food"],desc:"Silky garlic cream sauce coats every bite of tender pasta.",image:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",prep:10,cook:20,servings:3,difficulty:"Easy",rating:"4.7",ingredients:["250 g pasta","3 garlic cloves, minced","1 tbsp butter","¾ cup milk or cream","¼ cup grated parmesan","Black pepper and salt","Parsley"],steps:["Boil pasta in salted water until al dente; reserve a little pasta water.","Melt butter and gently cook garlic until fragrant.","Add milk or cream and simmer until slightly thickened.","Stir in cheese, pepper and a splash of pasta water.","Toss in pasta, coat well and finish with parsley."]},
+      {id:8,name:"Chocolate Cake",category:"Desserts",tags:[],desc:"A soft, rich chocolate cake for celebrations and sweet cravings.",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85",prep:20,cook:35,servings:8,difficulty:"Medium",rating:"4.9",ingredients:["1½ cups flour","1 cup sugar","⅓ cup cocoa powder","1 tsp baking powder","2 eggs","½ cup milk","½ cup oil","1 tsp vanilla"],steps:["Preheat oven to 180°C and grease a cake tin.","Whisk flour, sugar, cocoa and baking powder in a bowl.","Add eggs, milk, oil and vanilla; mix until just combined.","Pour into the tin and bake for 30–35 minutes.","Cool completely before frosting or serving."]},
+      {id:9,name:"Idli Sambar",category:"Breakfast",tags:["Indian Cuisine","Healthy Food"],desc:"Pillowy steamed idlis served with warm, tangy lentil sambar.",image:"https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=85",prep:15,cook:25,servings:4,difficulty:"Easy",rating:"4.8",ingredients:["8 idlis","½ cup toor dal","1 tomato, chopped","1 small onion","Mixed vegetables","2 tbsp sambar powder","Tamarind, mustard seeds and curry leaves"],steps:["Pressure-cook dal until soft and mash it.","Cook vegetables, tomato and onion with water until tender.","Add sambar powder, tamarind water and mashed dal; simmer.","Prepare a tempering with mustard seeds and curry leaves; add to sambar.","Steam idlis until hot and serve with sambar."]},
+      {id:10,name:"Veg Fried Rice",category:"Lunch",tags:["Dinner","Fast Food"],desc:"Quick wok-tossed rice with crisp vegetables and savoury seasoning.",image:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=900&q=85",prep:15,cook:12,servings:3,difficulty:"Easy",rating:"4.6",ingredients:["3 cups cooked, chilled rice","½ cup carrots and beans","½ cup cabbage","2 spring onions","1 tbsp soy sauce","1 tsp pepper","Oil and salt"],steps:["Use cold, cooked rice so the grains stay separate.","Heat oil in a wok on high heat.","Add vegetables and stir-fry until just tender but crisp.","Add rice, soy sauce, pepper and salt; toss on high heat.","Finish with spring onions and serve hot."]},
+      {id:11,name:"Butter Chicken",category:"Dinner",tags:["Indian Cuisine"],desc:"Tender chicken in a velvety tomato-butter sauce with gentle spices.",image:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=900&q=85",prep:25,cook:35,servings:4,difficulty:"Hard",rating:"4.9",ingredients:["500 g boneless chicken","½ cup yogurt","3 tomatoes","2 tbsp butter","¼ cup cream","Ginger-garlic paste","Tandoori masala, chilli and garam masala"],steps:["Marinate chicken with yogurt, ginger-garlic paste and spices.","Grill or pan-sear chicken until cooked and lightly charred.","Cook tomatoes with spices until soft, then blend into a smooth sauce.","Simmer sauce with butter and add the cooked chicken.","Finish with cream and serve with rice or naan."]},
+      {id:12,name:"Gulab Jamun",category:"Desserts",tags:["Snacks"],desc:"Soft golden milk dumplings soaked in fragrant cardamom sugar syrup.",image:"https://images.unsplash.com/photo-1666190092159-4b1c3f6a3b4b?auto=format&fit=crop&w=900&q=85",prep:20,cook:25,servings:6,difficulty:"Medium",rating:"4.8",ingredients:["1 cup milk powder","¼ cup flour","2 tbsp ghee","Milk as needed","1 cup sugar","1 cup water","Cardamom and rose water"],steps:["Simmer sugar and water with cardamom to make a light syrup; keep warm.","Mix milk powder, flour and ghee. Add milk little by little to form a soft dough.","Shape into smooth, crack-free small balls.","Fry on low-medium heat, turning gently until evenly golden.","Soak warm jamuns in warm syrup for at least 30 minutes before serving."]}
+    ];
+
+    const categories = [
+      {name:"Breakfast",image:"https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=500&q=80"},
+      {name:"Lunch",image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80"},
+      {name:"Dinner",image:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80"},
+      {name:"Desserts",image:"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=500&q=80"},
+      {name:"Snacks",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=80"},
+      {name:"Healthy Food",image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80"},
+      {name:"Indian Cuisine",image:"https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80"},
+      {name:"Fast Food",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80"}
+    ];
+
+    const recipeGrid=document.getElementById("recipeGrid"), categoryGrid=document.getElementById("categoryGrid");
+    const searchInput=document.getElementById("recipeSearch"), timeFilter=document.getElementById("timeFilter"), difficultyFilter=document.getElementById("difficultyFilter");
+    let favorites=JSON.parse(localStorage.getItem("tastyKitchenFavorites")||"[]"), favoritesOnly=false, selectedCategory="all";
+    const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    function renderCategories(){
+      categoryGrid.innerHTML=categories.map(cat=>`<button class="category-card" data-category="${escapeHTML(cat.name)}" aria-pressed="false"><img src="${cat.image}" alt="${escapeHTML(cat.name)} food" loading="lazy"><span>${escapeHTML(cat.name)}</span></button>`).join("");
+    }
+    function recipeCard(recipe){
+      const saved=favorites.includes(recipe.id);
+      return `<article class="recipe-card">
+        <div class="recipe-image"><img src="${recipe.image}" alt="${escapeHTML(recipe.name)}" loading="lazy"><span class="badge">${escapeHTML(recipe.category)}</span>
+        <button class="favorite-btn ${saved?"active":""}" data-favorite="${recipe.id}" aria-label="${saved?"Remove from":"Add to"} favourites" aria-pressed="${saved}"><i class="${saved?"fa-solid":"fa-regular"} fa-heart"></i></button></div>
+        <div class="recipe-info"><h3>${escapeHTML(recipe.name)}</h3><p>${escapeHTML(recipe.desc)}</p>
+        <div class="recipe-meta"><span><i class="fa-regular fa-clock"></i> ${recipe.prep+recipe.cook} min</span><span><i class="fa-solid fa-signal"></i> ${recipe.difficulty}</span><span class="rating"><i class="fa-solid fa-star"></i> ${recipe.rating}</span></div>
+        <div class="card-bottom"><small><i class="fa-solid fa-utensils"></i> ${recipe.servings} servings</small><button class="view-btn" data-view="${recipe.id}">View Recipe <i class="fa-solid fa-arrow-right"></i></button></div></div></article>`;
+    }
+    function renderRecipes(){
+      const query=searchInput.value.trim().toLowerCase(), maxTime=timeFilter.value, level=difficultyFilter.value;
+      const filtered=recipes.filter(r=>{
+        const matchesQuery=(r.name+" "+r.desc+" "+r.category+" "+r.tags.join(" ")).toLowerCase().includes(query);
+        const matchesCategory=selectedCategory==="all"||r.category===selectedCategory||r.tags.includes(selectedCategory);
+        const matchesTime=maxTime==="all"||(r.prep+r.cook)<=Number(maxTime);
+        const matchesLevel=level==="all"||r.difficulty===level;
+        return matchesQuery&&matchesCategory&&matchesTime&&matchesLevel&&(!favoritesOnly||favorites.includes(r.id));
+      });
+      recipeGrid.innerHTML=filtered.length?filtered.map(recipeCard).join(""):`<div class="empty-state"><i class="fa-solid fa-bowl-food"></i><h3>No recipes found just yet</h3><p>Try another search or clear your filters to discover something tasty.</p></div>`;
+      document.querySelectorAll(".category-card").forEach(btn=>{const active=btn.dataset.category===selectedCategory;btn.classList.toggle("selected",active);btn.setAttribute("aria-pressed",String(active));});
+    }
+    function showToast(message){const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),2300);}
+    function toggleFavorite(id){
+      favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+      localStorage.setItem("tastyKitchenFavorites",JSON.stringify(favorites));renderRecipes();
+      showToast(favorites.includes(id)?"Added to your favourites":"Removed from your favourites");
+    }
+    function openRecipe(id){
+      const r=recipes.find(item=>item.id===id);if(!r)return;
+      document.getElementById("modalBody").innerHTML=`<div class="modal-hero"><img src="${r.image}" alt="${escapeHTML(r.name)}"></div><div class="modal-content"><span class="eyebrow"><i class="fa-solid fa-utensils"></i> ${escapeHTML(r.category)}</span><h2 id="modalTitle">${escapeHTML(r.name)}</h2><p>${escapeHTML(r.desc)}</p><div class="detail-stats"><span><i class="fa-regular fa-hourglass"></i> Prep: ${r.prep} min</span><span><i class="fa-solid fa-fire-burner"></i> Cook: ${r.cook} min</span><span><i class="fa-solid fa-users"></i> ${r.servings} servings</span><span><i class="fa-solid fa-signal"></i> ${r.difficulty}</span></div><div class="detail-columns"><div><h3>Ingredients</h3><ul>${r.ingredients.map(item=>`<li>${escapeHTML(item)}</li>`).join("")}</ul></div><div><h3>Step-by-step</h3><ol>${r.steps.map(item=>`<li>${escapeHTML(item)}</li>`).join("")}</ol></div></div></div>`;
+      document.getElementById("recipeModal").classList.add("open");document.body.style.overflow="hidden";document.getElementById("modalClose").focus();
+    }
+    function closeModal(){document.getElementById("recipeModal").classList.remove("open");document.body.style.overflow="";}
+    categoryGrid.addEventListener("click",e=>{const btn=e.target.closest("[data-category]");if(!btn)return;selectedCategory=selectedCategory===btn.dataset.category?"all":btn.dataset.category;favoritesOnly=false;document.getElementById("showFavorites").classList.remove("active");renderRecipes();document.getElementById("recipes").scrollIntoView({behavior:"smooth"});});
+    recipeGrid.addEventListener("click",e=>{const fav=e.target.closest("[data-favorite]"),view=e.target.closest("[data-view]");if(fav)toggleFavorite(Number(fav.dataset.favorite));if(view)openRecipe(Number(view.dataset.view));});
+    [searchInput,timeFilter,difficultyFilter].forEach(el=>el.addEventListener(el.tagName==="INPUT"?"input":"change",renderRecipes));
+    document.getElementById("clearFilters").addEventListener("click",()=>{searchInput.value="";timeFilter.value="all";difficultyFilter.value="all";selectedCategory="all";favoritesOnly=false;document.getElementById("showFavorites").classList.remove("active");renderRecipes();});
+    document.getElementById("showFavorites").addEventListener("click",e=>{favoritesOnly=!favoritesOnly;e.currentTarget.classList.toggle("active",favoritesOnly);selectedCategory="all";renderRecipes();document.getElementById("recipes").scrollIntoView({behavior:"smooth"});});
+    document.getElementById("heroSearch").addEventListener("submit",e=>{e.preventDefault();searchInput.value=document.getElementById("heroSearchInput").value;selectedCategory="all";favoritesOnly=false;renderRecipes();document.getElementById("recipes").scrollIntoView({behavior:"smooth"});});
+    document.getElementById("modalClose").addEventListener("click",closeModal);
+    document.getElementById("recipeModal").addEventListener("click",e=>{if(e.target.id==="recipeModal")closeModal();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+    // Theme preference is saved locally between visits.
+    const themeToggle=document.getElementById("themeToggle");
+    if(localStorage.getItem("tastyKitchenTheme")==="dark"){document.body.classList.add("dark");themeToggle.innerHTML='<i class="fa-solid fa-sun"></i>';}
+    themeToggle.addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");localStorage.setItem("tastyKitchenTheme",dark?"dark":"light");themeToggle.innerHTML=dark?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';});
+    // Mobile navigation closes after a destination is selected.
+    const navLinks=document.getElementById("navLinks");
+    document.getElementById("menuToggle").addEventListener("click",()=>{navLinks.classList.toggle("open");document.getElementById("menuToggle").innerHTML=navLinks.classList.contains("open")?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
+    navLinks.addEventListener("click",e=>{if(e.target.closest("a")){navLinks.classList.remove("open");document.getElementById("menuToggle").innerHTML='<i class="fa-solid fa-bars"></i>';navLinks.querySelectorAll("a").forEach(a=>a.classList.remove("active"));e.target.closest("a").classList.add("active");}});
+    // Demo forms validate input locally; no backend/email service is connected.
+    document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();const input=document.getElementById("newsletterEmail"),message=document.getElementById("newsletterMessage");if(!input.checkValidity()){input.reportValidity();return;}message.textContent="Thanks for subscribing! You're on the list.";input.value="";});
+    document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();if(!e.currentTarget.reportValidity())return;document.getElementById("contactFeedback").textContent="Thanks for reaching out! Your message has been prepared.";e.currentTarget.reset();});
+    document.querySelectorAll("[data-quick-search]").forEach(link=>link.addEventListener("click",()=>{searchInput.value=link.dataset.quickSearch;selectedCategory="all";favoritesOnly=false;renderRecipes();}));
+    const backTop=document.getElementById("backTop");window.addEventListener("scroll",()=>backTop.classList.toggle("show",window.scrollY>500));backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+    document.getElementById("year").textContent=new Date().getFullYear();
+    renderCategories();renderRecipes();
+  </script>
+</body>
+</html>
